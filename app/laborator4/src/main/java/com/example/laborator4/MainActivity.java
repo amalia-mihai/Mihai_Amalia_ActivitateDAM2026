@@ -21,6 +21,9 @@ import androidx.core.view.WindowInsetsCompat;
 
 import java.util.ArrayList;
 
+//extensia sa nu fie webp la imagine (jpg sau png)
+//link-uri diferite pentru imagini
+
 public class MainActivity extends AppCompatActivity {
     ArrayList<Masina> elemente = new ArrayList<>();
 
@@ -43,6 +46,15 @@ public class MainActivity extends AppCompatActivity {
                 bundle.putParcelableArrayList("lista", elemente);
                 it.putExtras(bundle);
                 startActivityForResult(it, 40);
+            }
+        });
+
+        Button btnAfisareImg = findViewById(R.id.imagini_BTN);
+        btnAfisareImg.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent it = new Intent(getApplicationContext(), ActivitateAfisareImg.class);
+                startActivity(it);
             }
         });
     }

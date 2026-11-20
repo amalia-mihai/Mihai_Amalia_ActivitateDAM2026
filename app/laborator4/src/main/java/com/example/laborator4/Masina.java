@@ -19,7 +19,7 @@ public class Masina implements Parcelable {
         this.esteDisponibila = esteDisponibila;
         this.esteNoua = esteNoua;
     }
-
+    
     public Masina() {
     }
 

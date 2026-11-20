@@ -31,5 +31,11 @@
         android:layout_height="wrap_content"
         android:text="@string/afisare_lista"/>
 
+    <Button
+        android:id="@+id/imagini_BTN"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/afisare_imagini"/>
+
 
 </LinearLayout>

@@ -13,6 +13,7 @@
     <string name="nota">Nota:</string>
     <string name="disponibilitate">Disponibilitate:</string>
     <string name="noua">Noua:</string>
+    <string name="afisare_imagini">Afisare imagini</string>
 
     <string-array name="Lista_tipuri_combustibil">
         <item>Benzina</item>
