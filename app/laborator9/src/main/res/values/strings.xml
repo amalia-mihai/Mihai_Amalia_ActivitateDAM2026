@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">laborator9</string>
+    <string-array name="lista_zile">
+        <item>1zi</item>
+        <item>5zile</item>
+    </string-array>
+</resources>
