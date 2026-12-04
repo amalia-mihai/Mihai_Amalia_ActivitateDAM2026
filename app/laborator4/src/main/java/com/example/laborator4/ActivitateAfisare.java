@@ -3,10 +3,14 @@ package com.example.laborator4;
 import android.app.ComponentCaller;
 import android.content.Intent;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.util.Log;
 import android.view.View;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
+import android.widget.Button;
+import android.widget.EditText;
 import android.widget.ListView;
 import android.widget.Toast;
 
@@ -17,9 +21,12 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.room.Room;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.Executor;
+import java.util.concurrent.Executors;
 
 public class ActivitateAfisare extends AppCompatActivity {
 
@@ -40,7 +47,31 @@ public class ActivitateAfisare extends AppCompatActivity {
 
         Intent it = getIntent();
         Bundle bundle = it.getExtras();
-        elemente = new ArrayList<>(bundle.getParcelableArrayList("lista"));
+        //elemente = new ArrayList<>(bundle.getParcelableArrayList("lista"));
+        elemente = new ArrayList<>();
+        ListView lvObiecte = findViewById(R.id.lista_obiecte_LV);
+        EditText etCautareModel = findViewById(R.id.etCautare);
+        Button btnCautare = findViewById(R.id.btnCautare);
+
+        BazaDate bazaDate = Room.databaseBuilder(getApplicationContext(),BazaDate.class,"bazaDate").build();
+
+        Executor executor = Executors.newSingleThreadExecutor();
+        Handler handler = new Handler(Looper.myLooper());
+
+        executor.execute(new Runnable() {
+            @Override
+            public void run() {
+                elemente.addAll(bazaDate.masinaDAO().selectALL());
+                adapter = new MasinaAdapter(elemente, getApplicationContext(), R.layout.item_layout);
+
+                handler.post(new Runnable() {
+                    @Override
+                    public void run() {
+                        lvObiecte.setAdapter(adapter);
+                    }
+                });
+            }
+        });
 
 //        ArrayAdapter<String> adapter = new ArrayAdapter<>(
 //                this,
@@ -48,10 +79,6 @@ public class ActivitateAfisare extends AppCompatActivity {
 //                elemente
 //        );
 
-        adapter = new MasinaAdapter(elemente, getApplicationContext(), R.layout.item_layout);
-
-        ListView lvObiecte = findViewById(R.id.lista_obiecte_LV);
-        lvObiecte.setAdapter(adapter);
 
         lvObiecte.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
@@ -67,7 +94,20 @@ public class ActivitateAfisare extends AppCompatActivity {
         lvObiecte.setOnItemLongClickListener(new AdapterView.OnItemLongClickListener() {
             @Override
             public boolean onItemLongClick(AdapterView<?> parent, View view, int position, long id) {
-                elemente.remove(position);
+                executor.execute(new Runnable() {
+                    @Override
+                    public void run() {
+                        bazaDate.masinaDAO().deleteMasina(elemente.get(position));
+                        elemente.remove(position);
+
+                        handler.post(new Runnable() {
+                            @Override
+                            public void run() {
+                                adapter.notifyDataSetChanged();
+                            }
+                        });
+                    }
+                });
                 adapter.notifyDataSetChanged();
 
                 Intent it = new Intent();
@@ -77,6 +117,27 @@ public class ActivitateAfisare extends AppCompatActivity {
                 //fara finish(), cu butonul back se intoarce si se modif lista (pt ca result ul este ok)
 
                 return true;
+            }
+        });
+
+        btnCautare.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                String modelCautat = etCautareModel.getText().toString();
+                executor.execute(new Runnable() {
+                    @Override
+                    public void run() {
+                        elemente.clear();
+                        elemente.addAll(bazaDate.masinaDAO().selectModel(modelCautat));
+
+                        handler.post(new Runnable() {
+                            @Override
+                            public void run() {
+                                adapter.notifyDataSetChanged();
+                            }
+                        });
+                    }
+                });
             }
         });
     }

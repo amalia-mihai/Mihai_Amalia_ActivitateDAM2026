@@ -14,6 +14,8 @@
     <string name="disponibilitate">Disponibilitate:</string>
     <string name="noua">Noua:</string>
     <string name="afisare_imagini">Afisare imagini</string>
+    <string name="cautare">Cautare</string>
+    <string name="cautare_model">Cautare model</string>
 
     <string-array name="Lista_tipuri_combustibil">
         <item>Benzina</item>

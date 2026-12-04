@@ -63,7 +63,7 @@
       </SelectionState>
       <SelectionState runConfigName="app.laborator9">
         <option name="selectionMode" value="DROPDOWN" />
-        <DropdownSelection timestamp="2026-10-23T14:09:29.657596700Z">
+        <DropdownSelection timestamp="2026-11-29T20:44:57.620991400Z">
           <Target type="DEFAULT_BOOT">
             <handle>
               <DeviceId pluginId="LocalEmulator" identifier="path=C:\Users\amali\.android\avd\Pixel_7_Pro.avd" />

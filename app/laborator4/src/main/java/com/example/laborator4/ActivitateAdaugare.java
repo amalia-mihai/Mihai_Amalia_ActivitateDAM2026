@@ -16,8 +16,14 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.room.Room;
+
+import java.util.concurrent.Executor;
+import java.util.concurrent.Executors;
 
 public class ActivitateAdaugare extends AppCompatActivity {
+    private Masina masina = null;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -31,7 +37,7 @@ public class ActivitateAdaugare extends AppCompatActivity {
 
         Intent it = getIntent();
         if(it.hasExtra("masina")){
-            Masina masina = it.getParcelableExtra("masina");
+            masina = it.getParcelableExtra("masina");
             EditText etMarca = findViewById(R.id.marca_ET);
             EditText etModel = findViewById(R.id.model_ET);
             Spinner spCombustibil = findViewById(R.id.combustibil_spinner);
@@ -69,15 +75,37 @@ public class ActivitateAdaugare extends AppCompatActivity {
         Boolean esteNoua = cbNoua.isChecked();
         Boolean esteDisponibila = swDisponibila.isChecked();
 
-        Masina masina = new Masina(marca, model, tipCombustibil, recenzii, esteDisponibila, esteNoua);
         //Log.i("Test", masina.toString());
 
-        Intent it = new Intent();
-        Bundle bundle = new Bundle();
-        bundle.putParcelable("masina", masina);
+        BazaDate bazaDate = Room.databaseBuilder(getApplicationContext(), BazaDate.class,"bazaDate").build();
 
-        it.putExtras(bundle); //putExtras pt bundle, putExtra pt int, string etc.
-        setResult(RESULT_OK, it);
-        finish();
+        Executor executor = Executors.newSingleThreadExecutor();
+        executor.execute(new Runnable() {
+            @Override
+            public void run() {
+                if(masina == null){
+                    masina = new Masina(marca, model, tipCombustibil, recenzii, esteDisponibila, esteNoua);
+                    bazaDate.masinaDAO().insert(masina);
+                }else{
+                    masina.setMarca(marca);
+                    masina.setModel(model);
+                    masina.setTipCombustibil(tipCombustibil);
+                    masina.setRecenzieClienti(recenzii);
+                    masina.setEsteDisponibila(esteDisponibila);
+                    masina.setEsteNoua(esteNoua);
+
+                    bazaDate.masinaDAO().updateMasina(masina);
+                }
+
+                Intent it = new Intent();
+                Bundle bundle = new Bundle();
+                bundle.putParcelable("masina", masina);
+
+                it.putExtras(bundle); //putExtras pt bundle, putExtra pt int, string etc.
+                setResult(RESULT_OK, it);
+                finish();
+            }
+        });
+
     }
 }

@@ -3,7 +3,22 @@ package com.example.laborator4;
 import android.os.Parcel;
 import android.os.Parcelable;
 
+import androidx.room.Entity;
+import androidx.room.PrimaryKey;
+
+@Entity
 public class Masina implements Parcelable {
+    @PrimaryKey(autoGenerate = true)
+    private int id;
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public int getId() {
+        return id;
+    }
+
     private String marca;
     private String model;
     private String tipCombustibil;
