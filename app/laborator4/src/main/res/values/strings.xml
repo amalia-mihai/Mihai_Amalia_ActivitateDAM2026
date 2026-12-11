@@ -16,10 +16,19 @@
     <string name="afisare_imagini">Afisare imagini</string>
     <string name="cautare">Cautare</string>
     <string name="cautare_model">Cautare model</string>
+    <string name="lista_favorite">Lista favorite</string>
+    <string name="setari">Setari</string>
+    <string name="salvare_preferinte">Salvare preferinte</string>
 
     <string-array name="Lista_tipuri_combustibil">
         <item>Benzina</item>
         <item>Diesel</item>
         <item>Electric</item>
+    </string-array>
+
+    <string-array name="Lista_culori">
+        <item>Negru</item>
+        <item>Rosu</item>
+        <item>Albastru</item>
     </string-array>
 </resources>

@@ -2,6 +2,7 @@ package com.example.laborator4;
 
 import android.app.ComponentCaller;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -94,20 +95,29 @@ public class ActivitateAfisare extends AppCompatActivity {
         lvObiecte.setOnItemLongClickListener(new AdapterView.OnItemLongClickListener() {
             @Override
             public boolean onItemLongClick(AdapterView<?> parent, View view, int position, long id) {
-                executor.execute(new Runnable() {
-                    @Override
-                    public void run() {
-                        bazaDate.masinaDAO().deleteMasina(elemente.get(position));
-                        elemente.remove(position);
+                SharedPreferences sp;
+                sp = getSharedPreferences("sharedPref", MODE_PRIVATE);
+                SharedPreferences.Editor editor = sp.edit();
+                int nr = sp.getInt("nr",0);
+                editor.putString("obiect" + nr, elemente.get(position).toString());
+                nr++;
+                editor.putInt("nr", nr);
+                editor.commit();
 
-                        handler.post(new Runnable() {
-                            @Override
-                            public void run() {
-                                adapter.notifyDataSetChanged();
-                            }
-                        });
-                    }
-                });
+//                executor.execute(new Runnable() {
+//                    @Override
+//                    public void run() {
+//                        bazaDate.masinaDAO().deleteMasina(elemente.get(position));
+//                        elemente.remove(position);
+//
+//                        handler.post(new Runnable() {
+//                            @Override
+//                            public void run() {
+//                                adapter.notifyDataSetChanged();
+//                            }
+//                        });
+//                    }
+//                });
                 adapter.notifyDataSetChanged();
 
                 Intent it = new Intent();
@@ -158,4 +168,12 @@ public class ActivitateAfisare extends AppCompatActivity {
             }
         }
     }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        Setari.aplicaSetari(findViewById(android.R.id.content),this);
+    }
+    //intors cu back => activitatea e distrusa
+    //apasat butonul pt activitatea de afisare => MainActivity in onStop (nu e distrusa)
 }

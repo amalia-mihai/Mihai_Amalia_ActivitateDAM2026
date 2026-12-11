@@ -37,5 +37,16 @@
         android:layout_height="wrap_content"
         android:text="@string/afisare_imagini"/>
 
+    <Button
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/lista_favorite"
+        android:id="@+id/btnFavorite"/>
+    <Button
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/setari"
+        android:id="@+id/btnSetari"/>
+
 
 </LinearLayout>

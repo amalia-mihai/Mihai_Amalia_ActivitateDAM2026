@@ -57,6 +57,8 @@ public class MasinaAdapter extends BaseAdapter {
         dispCB.setChecked(masina.getEsteDisponibila());
         nouCB.setChecked(masina.getEsteNoua());
 
+        Setari.aplicaSetari(v, ctx);
+
         return v;
     }
 }

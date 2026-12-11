@@ -1,6 +1,8 @@
 package com.example.laborator4;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
@@ -18,6 +20,9 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.room.Room;
 
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.io.IOException;
 import java.util.concurrent.Executor;
 import java.util.concurrent.Executors;
 
@@ -77,6 +82,7 @@ public class ActivitateAdaugare extends AppCompatActivity {
 
         //Log.i("Test", masina.toString());
 
+
         BazaDate bazaDate = Room.databaseBuilder(getApplicationContext(), BazaDate.class,"bazaDate").build();
 
         Executor executor = Executors.newSingleThreadExecutor();
@@ -97,6 +103,18 @@ public class ActivitateAdaugare extends AppCompatActivity {
                     bazaDate.masinaDAO().updateMasina(masina);
                 }
 
+                try {
+                    FileOutputStream fos;
+                    fos = openFileOutput("fisier", MODE_PRIVATE);
+                    String text = masina.toString() + "\n";
+                    fos.write(text.getBytes());
+                    fos.close();
+                } catch (FileNotFoundException e) {
+                    e.printStackTrace();
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+
                 Intent it = new Intent();
                 Bundle bundle = new Bundle();
                 bundle.putParcelable("masina", masina);
@@ -107,5 +125,12 @@ public class ActivitateAdaugare extends AppCompatActivity {
             }
         });
 
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        Setari.aplicaSetari(findViewById(android.R.id.content),this); //container cu tot continutul activitatii (un copil => linearlayout ul)
+        //android.R.id.content scris la fel pt toate activitatile dar duce la view diferit (findViewById cauta in activitatea curenta)
     }
 }

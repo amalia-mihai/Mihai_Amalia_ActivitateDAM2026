@@ -57,6 +57,24 @@ public class MainActivity extends AppCompatActivity {
                 startActivity(it);
             }
         });
+
+        Button btnFavorite = findViewById(R.id.btnFavorite);
+        btnFavorite.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent it = new Intent(getApplicationContext(), ActivitateAfisareFavorite.class);
+                startActivity(it);
+            }
+        });
+
+        Button btnSetari = findViewById(R.id.btnSetari);
+        btnSetari.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent it = new Intent(getApplicationContext(), ActivitateSetari.class);
+                startActivity(it);
+            }
+        });
     }
 
     public void deschidereActivitAdaugare(View view) {
